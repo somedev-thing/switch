@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-lexend);
+  --font-mono: var(--font-outfit);
+
+  --color-void: #030303;
+  --color-void-noise: #0a0a0a;
+  --color-accent: #0072ff;
+  --color-danger: #ff0055;
+  --color-neon-pink: #ff00ff;
+  --color-neon-green: #00ff00;
+
+  --animate-flicker: flicker 0.1s infinite;
+
+  @keyframes flicker {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  --background: var(--color-void);
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow: hidden; /* Prevent scroll on the main view */
+}
+
+/* Utilities for "Game Feel" */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+}
